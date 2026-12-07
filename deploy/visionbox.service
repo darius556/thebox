@@ -1,0 +1,17 @@
+# systemd service: copy to /etc/systemd/system/ and run
+#   sudo systemctl enable --now visionbox
+[Unit]
+Description=TheBox
+After=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/vision-box
+EnvironmentFile=/home/pi/vision-box/.env
+ExecStart=/usr/bin/python3 -m visionbox --config config/people-counter.yaml --camera imx500
+Restart=always
+RestartSec=5
+WatchdogSec=0
+
+[Install]
+WantedBy=multi-user.target

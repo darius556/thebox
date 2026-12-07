@@ -1,0 +1,19 @@
+# Count people through an entrance; alert if anyone is inside after hours.
+# Coordinates are normalised 0..1 (0,0 = top-left of the image).
+device_id: box-01
+camera:
+  type: mock            # mock = simulated, imx500 = Raspberry Pi AI Camera
+  options: {}
+heartbeat_seconds: 300
+# webhook_url: https://example.com/events   # optional: POST every event as JSON
+rules:
+  - type: line
+    name: entrance
+    start: [0.5, 0.0]
+    end: [0.5, 1.0]
+    labels: [person]
+  - type: zone
+    name: shop-floor
+    polygon: [[0, 0], [1, 0], [1, 1], [0, 1]]
+    labels: [person]
+    allowed_hours: "08:00-20:00"
